@@ -151,7 +151,7 @@ const fontName = (spec: FontSpecification) => (typeof spec === "string" ? spec :
 /** Quote a single family name while leaving CSS fallback stacks and quoted values intact. */
 const cssFontFamily = (value: string) => {
   const trimmed = value.trim()
-  if (trimmed.includes(",") || /^(['"]).*\1$/.test(trimmed)) return value
+  if (trimmed.includes(",") || !/\s/.test(trimmed) || /^(['"]).*\1$/.test(trimmed)) return value
   return `"${trimmed.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`
 }
 
