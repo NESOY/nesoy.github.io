@@ -21,15 +21,15 @@ configuration:
       title:
         name: Do Hyeon
         weights: [400]
-        includeItalic: true
+        includeItalic: false
       header:
         name: 42dot Sans
         weights: [400, 500, 600, 700]
-        includeItalic: true
+        includeItalic: false
       body:
         name: 42dot Sans
         weights: [400, 500, 600, 700]
-        includeItalic: true
+        includeItalic: false
       code:
         name: JetBrains Mono
         weights: [400, 700]
