@@ -2,6 +2,8 @@
 @use "sass:color";
 
 .callout {
+  margin: 1rem 0;
+  transition: border-color 0.2s ease;
   border: 1px solid var(--border);
   background-color: var(--bg);
   border-radius: 5px;
@@ -131,13 +133,16 @@
           padding 0.1s cubic-bezier(0.02, 0.01, 0.47, 1);
         overflow-y: clip;
         height: 0;
-        margin-bottom: 0;
-        margin-top: 0;
-        padding-bottom: 0;
-        padding-top: 0;
+        // !important: a site's custom.scss is outside the quartz-base layer, so margins it sets
+        // (headings, paragraphs) would otherwise win and keep a folded callout open; a layered
+        // !important beats them, and the transitions still run
+        margin-bottom: 0 !important;
+        margin-top: 0 !important;
+        padding-bottom: 0 !important;
+        padding-top: 0 !important;
       }
       & > :first-child {
-        margin-top: -1rem;
+        margin-top: -1rem !important;
       }
     }
   }
@@ -159,6 +164,9 @@
     --callout-icon: var(--callout-icon-fold);
   }
 
+  // The title's text sits in .callout-title-inner, as in Obsidian; obsidian-flavored-markdown
+  // before 2.3.1 wrapped it in a <p>
+  & > .callout-title-inner,
   & > .callout-title-inner > p {
     color: var(--color);
     margin: 0;
@@ -183,5 +191,7 @@
 
   .callout-title-inner {
     font-weight: $semiBoldWeight;
+    // the line height the title had as a <p>
+    line-height: 1.6rem;
   }
 }

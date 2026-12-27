@@ -2,6 +2,7 @@
 title: Git Pull 충돌 오류시 해결방법
 description: 
 aliases: [/articles/2017-03/Git-Stash]
+permalink: blog/git-pull-stash-conflict
 date: 2017-03-01
 category:
   - "[[Git]]"

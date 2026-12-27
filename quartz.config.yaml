@@ -1,0 +1,140 @@
+extends: default
+
+configuration:
+  pageTitle: "🌲 NESOY"
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: true
+  analytics:
+    provider: google
+    tagId: G-LMH5YEH9VN
+  locale: en-US
+  baseUrl: nesoy.github.io
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      title:
+        name: Do Hyeon
+        weights: [400]
+        includeItalic: true
+      header:
+        name: 42dot Sans
+        weights: [400, 500, 600, 700]
+        includeItalic: true
+      body:
+        name: 42dot Sans
+        weights: [400, 500, 600, 700]
+        includeItalic: true
+      code:
+        name: JetBrains Mono
+        weights: [400, 700]
+        includeItalic: true
+    colors:
+      lightMode:
+        light: "#FFFCF0"
+        lightgray: "#e5e5e5"
+        gray: "#b8b8b8"
+        darkgray: "#100F0F"
+        dark: "#100F0F"
+        secondary: "#284b63"
+        tertiary: "#84a59d"
+        highlight: "rgba(220, 235, 220, 0.8)"
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#100F0F"
+        lightgray: "#252b2b"
+        gray: "#c3cdcd"
+        darkgray: "#CECDC3"
+        dark: "#CECDC3"
+        secondary: "#92BFDB"
+        tertiary: "#E1ECEB"
+        highlight: "rgba(146, 191, 219, 0.25)"
+        textHighlight: "#b3aa0288"
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+  links:
+    markdownLinkResolution: shortest
+
+plugins:
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: modified
+      priority: [git, frontmatter, filesystem]
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      title: Wiki
+      sort:
+        - folder
+        - { by: date, direction: desc }
+        - title
+    layout:
+      display: desktop-only
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    layout:
+      display: desktop-only
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout:
+      display: desktop-only
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      limit: 10
+      showTags: false
+    layout:
+      position: afterBody
+      priority: 5
+      condition: is-index
+  - source: "@quartz-community/comments"
+    enabled: true
+    options:
+      provider: giscus
+      options:
+        repo: nesoy/nesoy.github.io
+        repoId: MDEwOlJlcG9zaXRvcnk3NzUxOTM5NQ==
+        category: Comments
+        categoryId: DIC_kwDOBJ7aI84Cmt2C
+        mapping: title
+        lang: ko
+    layout:
+      position: afterBody
+      priority: 20
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/nesoy
+        Twitter: https://x.com/nesoy_kwon
+        LinkedIn: https://www.linkedin.com/in/young-jae-kwon-3514b3141/
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 30
+
+layout:
+  groups:
+    toolbar:
+      priority: 35
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    folder:
+      positions:
+        right: []
+    tag:
+      positions:
+        right: []
