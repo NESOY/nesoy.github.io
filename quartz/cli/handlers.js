@@ -628,16 +628,18 @@ export async function handleBuild(argv) {
   }
 
   if (argv.watch) {
-    const paths = await globby([
-      "**/*.ts",
-      "quartz/cli/*.js",
-      "quartz/static/**/*",
-      "**/*.tsx",
-      "**/*.scss",
+    // Watch the source roots instead of globbing every source file in the repository. A broad
+    // `**/*.ts` also walks node_modules, which can create thousands of macOS FSEvents watches.
+    const paths = [
+      "quartz",
+      ".quartz/plugins",
+      "quartz.ts",
+      "globals.d.ts",
+      "index.d.ts",
       "package.json",
       "quartz.config.yaml",
       "quartz.config.default.yaml",
-    ])
+    ].filter((watchPath) => fs.existsSync(watchPath))
     const extraWatch = process.env.QUARTZ_CONFIG_PATH ? [process.env.QUARTZ_CONFIG_PATH] : []
     // local files the config extends (and the files they extend); looked up again after each
     // change, so a newly added base is watched too
